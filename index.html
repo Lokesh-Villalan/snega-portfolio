@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snega Janarthanan | QA Automation Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg:        #0a0f1e;
+      --bg2:       #0e1528;
+      --surface:   rgba(255,255,255,0.04);
+      --surface2:  rgba(255,255,255,0.08);
+      --border:    rgba(255,255,255,0.10);
+      --accent:    #7c5cd8;
+      --accent2:   #3b82f6;
+      --grad:      linear-gradient(135deg,#7c5cd8,#3b82f6);
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --card-bg:   rgba(14,21,40,0.85);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ===== NOISE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+      background: rgba(10,15,30,0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s;
+    }
+    .nav-logo {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.15rem;
+      font-weight: 500;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad);
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      padding: .45rem 1.2rem;
+      border-radius: 6px;
+      background: var(--grad);
+      color: #fff !important;
+      font-size: .85rem;
+      font-weight: 600;
+      transition: opacity .25s;
+    }
+    .nav-cta:hover { opacity: .85; }
+    .nav-cta::after { display: none !important; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); transition: .3s; border-radius: 2px; }
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(10,15,30,.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column; gap: 0;
+      z-index: 999;
+    }
+    .mobile-menu a {
+      padding: 1rem 5%;
+      font-size: .95rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--text); }
+    .mobile-menu.open { display: flex; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .18;
+      pointer-events: none;
+    }
+    .hero-bg-circle.c1 { width: 520px; height: 520px; background: #7c5cd8; top: -100px; right: -120px; }
+    .hero-bg-circle.c2 { width: 380px; height: 380px; background: #3b82f6; bottom: 60px; left: -80px; }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 680px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-family: 'Fira Code', monospace;
+      font-size: .78rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+      background: var(--surface);
+    }
+    .hero-badge span.dot {
+      width: 7px; height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .5; transform: scale(1.4); }
+    }
+    .hero-name {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: .6rem;
+      letter-spacing: -1px;
+    }
+    .hero-name .grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title .highlight { color: var(--accent2); font-weight: 600; }
+    .hero-summary {
+      font-size: .97rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.2rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: .75rem 1.8rem;
+      background: var(--grad);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      color: #fff;
+      transition: opacity .25s, transform .25s;
+    }
+    .btn-primary:hover { opacity: .85; transform: translateY(-2px); }
+    .btn-outline {
+      padding: .75rem 1.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color .25s, transform .25s;
+    }
+    .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .hero-socials {
+      display: flex; gap: 1rem;
+      margin-top: 2rem;
+    }
+    .hero-socials a {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: .95rem;
+      background: var(--surface);
+      transition: border-color .25s, color .25s, transform .25s;
+    }
+    .hero-socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+    .hero-avatar {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 340px; height: 340px;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      animation: morph 8s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      50%      { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+    }
+    .hero-avatar .avatar-placeholder {
+      font-size: .78rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 100px 5%; position: relative; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: 'Fira Code', monospace;
+      font-size: .78rem;
+      color: var(--accent);
+      margin-bottom: .8rem;
+      text-transform: uppercase; letter-spacing: .12em;
+    }
+    .section-label::before {
+      content: '//'; color: var(--accent2);
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: .6rem;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: var(--grad);
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      aspect-ratio: 1;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .85rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad);
+    }
+    .about-text h3 {
+      font-size: 1.5rem; font-weight: 700;
+      margin-bottom: .6rem;
+    }
+    .about-text p { color: var(--muted); font-size: .95rem; margin-bottom: 1rem; }
+    .about-stats {
+      display: flex; gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 2rem; font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ===== SKILLS ===== */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: border-color .3s, transform .3s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .skill-card-header {
+      display: flex; align-items: center; gap: .8rem;
+      margin-bottom: 1.5rem;
+    }
+    .skill-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .skill-card-header h3 { font-size: 1rem; font-weight: 700; }
+    .skill-item { margin-bottom: 1rem; }
+    .skill-info { display: flex; justify-content: space-between; margin-bottom: .4rem; font-size: .85rem; }
+    .skill-pct { color: var(--muted); font-family: 'Fira Code', monospace; font-size: .8rem; }
+    .bar-track {
+      height: 5px;
+      background: var(--surface2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--grad);
+      width: 0;
+      transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ===== EXPERIENCE ===== */
+    #experience { background: var(--bg2); }
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 20px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      border-radius: 1px;
+    }
+    .tl-item {
+      padding-left: 60px;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    .tl-dot {
+      position: absolute; left: 10px; top: 8px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--bg2);
+      border: 2px solid var(--accent);
+      z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tl-dot::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--grad);
+    }
+    .tl-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      backdrop-filter: blur(12px);
+      transition: border-color .3s;
+    }
+    .tl-card:hover { border-color: var(--accent); }
+    .tl-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-bottom: .8rem; }
+    .tl-role { font-size: 1.1rem; font-weight: 700; }
+    .tl-company {
+      font-size: .85rem; font-weight: 600;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tl-meta { text-align: right; }
+    .tl-date {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: .75rem;
+      padding: .25rem .75rem;
+      border-radius: 50px;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tl-location { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
+    .tl-bullets { margin-top: 1rem; }
+    .tl-bullets li {
+      font-size: .88rem;
+      color: var(--muted);
+      padding: .3rem 0 .3rem 1.2rem;
+      position: relative;
+    }
+    .tl-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--accent2);
+      font-size: .75rem;
+    }
+
+    /* ===== PROJECTS ===== */
+    #projects { background: var(--bg); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+    }
+    .proj-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: border-color .3s, transform .3s;
+      display: flex; flex-direction: column;
+    }
+    .proj-card:hover { border-color: var(--accent2); transform: translateY(-5px); }
+    .proj-img {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .82rem;
+      text-align: center; padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .proj-img-bar {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--grad);
+    }
+    .proj-body { padding: 1.6rem; flex: 1; display: flex; flex-direction: column; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .proj-tag {
+      padding: .2rem .65rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      font-size: .72rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .proj-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; }
+    .proj-desc { font-size: .87rem; color: var(--muted); flex: 1; margin-bottom: 1.2rem; line-height: 1.7; }
+    .proj-links { display: flex; gap: .8rem; }
+    .proj-link {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .82rem; font-weight: 600;
+      color: var(--accent2);
+      transition: opacity .2s;
+    }
+    .proj-link:hover { opacity: .75; }
+
+    /* ===== CERTIFICATIONS ===== */
+    #certifications { background: var(--bg2); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .cert-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      backdrop-filter: blur(12px);
+      display: flex; gap: 1.2rem;
+      align-items: flex-start;
+      transition: border-color .3s, transform .3s;
+    }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .cert-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .cert-info h4 { font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
+    .cert-info p { font-size: .82rem; color: var(--muted); margin-bottom: .5rem; }
+    .cert-badge {
+      display: inline-block;
+      padding: .18rem .6rem;
+      border-radius: 50px;
+      background: rgba(124,92,216,.15);
+      border: 1px solid rgba(124,92,216,.3);
+      font-size: .72rem; font-family: 'Fira Code', monospace;
+      color: var(--accent);
+    }
+
+    /* ===== EDUCATION ===== */
+    #education { background: var(--bg); }
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.4rem;
+      backdrop-filter: blur(12px);
+      display: flex; gap: 2rem; align-items: flex-start;
+      max-width: 780px;
+      transition: border-color .3s;
+    }
+    .edu-card:hover { border-color: var(--accent); }
+    .edu-icon {
+      width: 60px; height: 60px; flex-shrink: 0;
+      border-radius: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .edu-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .25rem; }
+    .edu-info .uni { color: var(--accent2); font-weight: 600; font-size: .9rem; margin-bottom: .4rem; }
+    .edu-info .date-loc { font-size: .82rem; color: var(--muted); font-family: 'Fira Code', monospace; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg2); }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+    }
+    .contact-info h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .8rem; }
+    .contact-info p { color: var(--muted); font-size: .93rem; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .c-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .c-details span { display: block; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .c-details a, .c-details strong { font-size: .92rem; font-weight: 600; }
+    .c-details a:hover { color: var(--accent2); }
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+    }
+    .contact-form h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: .82rem; color: var(--muted); margin-bottom: .4rem; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .7rem 1rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .25s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-note { font-size: .78rem; color: var(--muted); margin-top: .6rem; font-style: italic; }
+    .form-submit {
+      width: 100%;
+      padding: .8rem;
+      background: var(--grad);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: opacity .25s;
+      margin-top: .4rem;
+    }
+    .form-submit:hover { opacity: .85; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .footer-copy { font-size: .8rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1rem; }
+    .footer-links a {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .85rem;
+      background: var(--surface);
+      transition: border-color .25s, color .25s;
+    }
+    .footer-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-avatar { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { max-width: 320px; margin: 0 auto; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 72px 6%; }
+      .tl-card { padding: 1.2rem 1.4rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="nav-logo">&lt;SJ /&gt;</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Available for AI Engineering Roles
+      </div>
+      <h1 class="hero-name">
+        Hi, I'm <span class="grad">Snega</span><br/>Janarthanan
+      </h1>
+      <p class="hero-title">
+        QA Automation Engineer &nbsp;→&nbsp;
+        <span class="highlight">AI Solutions Engineering</span>
+      </p>
+      <p class="hero-summary">
+        Results-driven Automation Quality Engineer with 4 years of experience in automation testing, quality engineering, debugging, and process optimization, currently transitioning into AI Solutions Engineering through intensive hands-on learning in Generative AI, prompt engineering, agentic workflows, and AI application development.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        <a href="mailto:snegalokesh20@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://linkedin.com/in/snega" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/snega" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="tel:+919787637534" title="Phone"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-placeholder">
+        <i class="fas fa-user" style="font-size:3.5rem;color:var(--accent);opacity:.4;display:block;margin-bottom:.8rem;"></i>
+        Need to update with real content
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="section-label">About Me</div>
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div>
+          <i class="fas fa-user-circle" style="font-size:4rem;color:var(--accent);opacity:.35;display:block;margin-bottom:1rem;"></i>
+          Need to update with real content
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-title" style="margin-bottom:.6rem;">Snega Janarthanan</h2>
+        <p style="color:var(--accent2);font-weight:600;margin-bottom:1rem;">QA Automation Engineer | Transitioning to AI Solutions Engineering</p>
+        <p>
+          Results-driven Automation Quality Engineer with 4 years of experience in automation testing, quality engineering, debugging, and process optimization, currently transitioning into AI Solutions Engineering through intensive hands-on learning in Generative AI, prompt engineering, agentic workflows, and AI application development.
+        </p>
+        <p>
+          Built multiple AI-driven projects leveraging Python, LLMs, RAG pipelines, and modern AI frameworks to automate workflows, improve operational efficiency, and accelerate delivery.
+        </p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">4+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">95%</div>
+            <div class="stat-label">Defect Detection Rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">20%</div>
+            <div class="stat-label">Defect Reduction</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">250K+</div>
+            <div class="stat-label">Users Impacted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="section-label">Technical Expertise</div>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+
+      <!-- Card 1: AI & GenAI -->
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon"><i class="fas fa-robot" style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;"></i></div>
+          <h3>AI &amp; Generative AI</h3>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Python</span><span class="skill-pct">90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Prompt Engineering</span><span class="skill-pct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>RAG Pipelines</span><span class="skill-pct">80%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>LLM APIs (Groq / OpenAI)</span><span class="skill-pct">82%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="82"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Agent Workflows &amp; n8n</span><span class="skill-pct">78%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="78"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>AI Tool Integration</span><span class="skill-pct">80%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+        </div>
+      </div>
+
+      <!-- Card 2: QA & Engineering -->
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon"><i class="fas fa-vial" style="color:var(--accent2);"></i></div>
+          <h3>QA &amp; Engineering</h3>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Selenium WebDriver</span><span class="skill-pct">92%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="92"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Automation Testing</span><span class="skill-pct">90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>API Testing (Postman)</span><span class="skill-pct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Test Strategy &amp; Planning</span><span class="skill-pct">88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>SQL</span><span class="skill-pct">80%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>JIRA / Agile / Scrum</span><span class="skill-pct">88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="88"></div></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Data & Tools -->
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon"><i class="fas fa-database" style="color:#22c55e;"></i></div>
+          <h3>Data &amp; Infrastructure</h3>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Supabase / PostgreSQL</span><span class="skill-pct">75%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="75"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Data Preparation</span><span class="skill-pct">78%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="78"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>JWT Auth &amp; RLS</span><span class="skill-pct">72%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="72"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Cross-Browser Testing</span><span class="skill-pct">90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Debugging &amp; Root Cause Analysis</span><span class="skill-pct">88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>RESTful API Validation</span><span class="skill-pct">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+
+      <!-- Job 1 -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-role">QA Automation Engineer</div>
+              <div class="tl-company">QS Quacquarelli Symonds Ltd</div>
+            </div>
+            <div class="tl-meta">
+              <div class="tl-date">03/2021 – 02/2022</div>
+              <div class="tl-location"><i class="fas fa-map-marker-alt" style="margin-right:.3rem;"></i>Bangalore, India</div>
+            </div>
+          </div>
+          <ul class="tl-bullets">
+            <li>Performed functional, integration, UI, cross-browser, and responsive testing across multiple environments, achieving a 95% defect detection accuracy rate.</li>
+            <li>Validated RESTful APIs using tools like Postman to ensure accurate data exchange between frontend and backend systems.</li>
+            <li>Created and maintained detailed test plans, test cases, and defect reports to support quality assurance processes.</li>
+            <li>Supported production deployments and performed post-release validation to ensure application stability and successful delivery.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div>
+              <div class="tl-role">Software Test Engineer</div>
+              <div class="tl-company">Cognizant Technology Solutions</div>
+            </div>
+            <div class="tl-meta">
+              <div class="tl-date">10/2017 – 07/2020</div>
+              <div class="tl-location"><i class="fas fa-map-marker-alt" style="margin-right:.3rem;"></i>Chennai, India</div>
+            </div>
+          </div>
+          <ul class="tl-bullets">
+            <li>Executed manual and automation testing for enterprise web applications used by over 250,000 users.</li>
+            <li>Developed and maintained automated test scripts using Selenium WebDriver, improving test coverage and reducing testing cycle time.</li>
+            <li>Worked extensively in Agile development environments with continuous testing and rapid release cycles.</li>
+            <li>Worked closely with developers, UI/UX teams, and business stakeholders to identify defects early and improve overall product quality.</li>
+            <li>Conducted regression and smoke testing during sprint releases, helping reduce production defects by 20%.</li>
+            <li>Participated actively in Agile/Scrum ceremonies, including sprint planning, daily stand-ups, and defect triage meetings.</li>
+            <li>Logged, tracked, and managed defects using JIRA, ensuring timely resolution and effective communication across teams.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="section-label">What I've Built</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="divider"></div>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="proj-card reveal">
+        <div class="proj-img">
+          <div class="proj-img-bar"></div>
+          <div>
+            <i class="fas fa-file-invoice-dollar" style="font-size:2.5rem;color:var(--accent);opacity:.5;display:block;margin-bottom:.5rem;"></i>
+            Need to update with real content
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">Groq LLaMA</span>
+            <span class="proj-tag">n8n</span>
+            <span class="proj-tag">Supabase</span>
+            <span class="proj-tag">Lovable</span>
+          </div>
+          <div class="proj-title">BillShield – AI-Powered Bill Analyzer</div>
+          <div class="proj-desc">
+            Built an AI-powered bill/receipt analyzer using Lovable for the frontend and Groq's vision-capable LLaMA models to read and extract data directly from bill images — with no separate OCR step. Orchestrated the backend workflow with n8n and Supabase, and resolved an ngrok timeout issue by moving the Groq API call to the frontend, improving app reliability.
+            <br/><br/>
+            <em style="font-size:.8rem;color:var(--accent);">🏆 100xEngineers No-Code Hackathon, Track A</em>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="#"><i class="fab fa-github"></i> Need to update with real content</a>
+            <a class="proj-link" href="#"><i class="fas fa-external-link-alt"></i> Need to update with real content</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="proj-card reveal">
+        <div class="proj-img">
+          <div class="proj-img-bar"></div>
+          <div>
+            <i class="fas fa-comments" style="font-size:2.5rem;color:var(--accent2);opacity:.5;display:block;margin-bottom:.5rem;"></i>
+            Need to update with real content
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="proj-tag">n8n</span>
+            <span class="proj-tag">Supabase</span>
+            <span class="proj-tag">PostgreSQL</span>
+            <span class="proj-tag">JWT</span>
+            <span class="proj-tag">RLS</span>
+          </div>
+          <div class="proj-title">Secure Multi-User AI Chat Workflow</div>
+          <div class="proj-desc">
+            Designed a multi-user AI chat system using n8n and Supabase with JWT-based authentication and Row-Level Security (RLS) in PostgreSQL for per-user data isolation. Implemented secure access patterns by distinguishing Supabase's secret key from user Bearer tokens, preventing unintended RLS bypass.
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="#"><i class="fab fa-github"></i> Need to update with real content</a>
+            <a class="proj-link" href="#"><i class="fas fa-external-link-alt"></i> Need to update with real content</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <section id="certifications">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="divider"></div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🎓</div>
+        <div class="cert-info">
+          <h4>100xEngineers Cohort 7</h4>
+          <p>Generative AI Engineering Program (No-Code Track)</p>
+          <span class="cert-badge">In Progress — 2026</span>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">📜</div>
+        <div class="cert-info">
+          <h4>Need to update with real content</h4>
+          <p>Need to update with real content</p>
+          <span class="cert-badge">Need to update with real content</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="divider"></div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info">
+        <h3>Bachelor of Engineering in Computer Science</h3>
+        <div class="uni">Priyadarshini Engineering College</div>
+        <div class="date-loc">
+          <i class="fas fa-calendar-alt" style="margin-right:.4rem;"></i>08/2012 – 03/2016
+          &nbsp;&nbsp;
+          <i class="fas fa-map-marker-alt" style="margin-right:.4rem;"></i>Tamil Nadu, India
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="divider"></div>
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <h3>I'd love to hear from you</h3>
+        <p>Whether you have an opportunity, a project idea, or just want to say hello — my inbox is always open.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon"><i class="fas fa-envelope"></i></div>
+            <div class="c-details">
+              <span>Email</span>
+              <a href="mailto:snegalokesh20@gmail.com">snegalokesh20@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fas fa-phone"></i></div>
+            <div class="c-details">
+              <span>Phone</span>
+              <a href="tel:+919787637534">+91 9787637534</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="c-details">
+              <span>Location</span>
+              <strong>Bangalore, India</strong>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fab fa-linkedin-in"></i></div>
+            <div class="c-details">
+              <span>LinkedIn</span>
+              <a href="https://linkedin.com/in/snega" target="_blank" rel="noopener">linkedin.com/in/snega</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon"><i class="fab fa-github"></i></div>
+            <div class="c-details">
+              <span>GitHub</span>
+              <a href="https://github.com/snega" target="_blank" rel="noopener">github.com/snega</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Opportunity / Collaboration / Say Hi" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Your message here..."></textarea>
+        </div>
+        <p class="form-note">Need to update with real content (form backend/action endpoint)</p>
+        <button class="form-submit" type="button">Send Message &nbsp;<i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">&lt;SJ /&gt;</div>
+    <div class="footer-copy">© 2025 Snega Janarthanan. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="mailto:snegalokesh20@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://linkedin.com/in/snega" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/snega" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ── Sticky nav shadow ──
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.boxShadow =
+        window.scrollY > 10 ? '0 4px 30px rgba(0,0,0,.4)' : 'none';
+    });
+
+    // ── Scroll reveal ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // Animate skill bars
+          e.target.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.w + '%';
+          });
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Also trigger bars for cards already visible on load
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      const card = bar.closest('.skill-card');
+      if (card && card.classList.contains('visible')) {
+        bar.style.width = bar.dataset.w + '%';
+      }
+    });
+  </script>
+</body>
+</html>
